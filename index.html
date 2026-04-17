@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>State Government Trifectas, 1992–2026</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #f7f6f2;
+    --surface: #ffffff;
+    --text: #1a1a18;
+    --text-secondary: #6b6b67;
+    --border: rgba(0,0,0,0.1);
+    --dem: #2563EB;
+    --rep: #DC2626;
+    --split: #d4d2c8;
+    --font-body: 'Georgia', serif;
+    --font-ui: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    min-height: 100vh;
+    padding: 0 0 4rem;
+  }
+
+  header {
+    background: var(--text);
+    color: #f7f6f2;
+    padding: 2.5rem 2rem 2rem;
+    border-bottom: 3px solid var(--rep);
+  }
+
+  header h1 {
+    font-family: var(--font-ui);
+    font-size: clamp(1.2rem, 3vw, 1.75rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+    margin-bottom: 0.4rem;
+  }
+
+  header p {
+    font-size: 0.85rem;
+    color: #aaa;
+    font-family: var(--font-ui);
+  }
+
+  header a {
+    color: #aaa;
+    text-decoration: underline;
+  }
+
+  .container {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+  }
+
+  .controls {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1.5rem 0 1rem;
+    flex-wrap: wrap;
+  }
+
+  .controls label {
+    font-family: var(--font-ui);
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-secondary);
+  }
+
+  .controls select {
+    font-family: var(--font-ui);
+    font-size: 0.85rem;
+    padding: 6px 10px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    background: var(--surface);
+    color: var(--text);
+    cursor: pointer;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%236b6b67'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 8px center;
+    padding-right: 26px;
+  }
+
+  .controls select:focus {
+    outline: 2px solid var(--dem);
+    outline-offset: 1px;
+  }
+
+  .legend {
+    display: flex;
+    gap: 1.25rem;
+    flex-wrap: wrap;
+    padding-bottom: 1.25rem;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 1rem;
+  }
+
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--font-ui);
+    font-size: 0.78rem;
+    color: var(--text-secondary);
+  }
+
+  .legend-swatch {
+    width: 12px;
+    height: 12px;
+    border-radius: 2px;
+    flex-shrink: 0;
+  }
+
+  #chart { padding-bottom: 0.5rem; }
+
+  .row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 4px;
+  }
+
+  .lbl {
+    font-family: var(--font-ui);
+    font-size: 0.72rem;
+    color: var(--text);
+    text-align: right;
+    white-space: nowrap;
+    flex-shrink: 0;
+    width: 118px;
+  }
+
+  .bar-wrap {
+    flex: 1;
+    display: flex;
+    height: 18px;
+    border-radius: 3px;
+    overflow: hidden;
+    min-width: 0;
+    background: var(--split);
+  }
+
+  .seg {
+    height: 100%;
+  }
+
+  .nums {
+    font-family: var(--font-ui);
+    font-size: 0.68rem;
+    white-space: nowrap;
+    flex-shrink: 0;
+    width: 64px;
+    color: var(--text-secondary);
+  }
+
+  .nums .d { color: var(--dem); font-weight: 600; }
+  .nums .r { color: var(--rep); font-weight: 600; }
+
+  footer {
+    max-width: 860px;
+    margin: 2rem auto 0;
+    padding: 1rem 1.5rem 0;
+    border-top: 1px solid var(--border);
+    font-family: var(--font-ui);
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+  }
+
+  footer a { color: var(--text-secondary); }
+
+  @media (max-width: 500px) {
+    .lbl { width: 90px; font-size: 0.65rem; }
+    .nums { width: 50px; font-size: 0.62rem; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <h1>State Government Trifectas, 1992–2026</h1>
+    <p>Years of single-party control (governor + both legislative chambers) by state &mdash; source: <a href="https://ballotpedia.org/Historical_and_potential_changes_in_trifectas" target="_blank" rel="noopener">Ballotpedia</a></p>
+  </div>
+</header>
+
+<div class="container">
+  <div class="controls">
+    <label for="sort">Sort by</label>
+    <select id="sort">
+      <option value="total">Total locked years</option>
+      <option value="dem">Democrat years</option>
+      <option value="rep">Republican years</option>
+      <option value="alpha">State name</option>
+    </select>
+  </div>
+
+  <div class="legend">
+    <span class="legend-item"><span class="legend-swatch" style="background:#2563EB"></span>Democrat trifecta years</span>
+    <span class="legend-item"><span class="legend-swatch" style="background:#DC2626"></span>Republican trifecta years</span>
+    <span class="legend-item"><span class="legend-swatch" style="background:#d4d2c8"></span>Divided / split government</span>
+  </div>
+
+  <div id="chart"></div>
+</div>
+
+<footer class="container">
+  <p>35-year window, 1992–2026. A trifecta occurs when one party holds the governorship and majorities in both legislative chambers. Nebraska is excluded — its unicameral legislature is nonpartisan. Data sourced from <a href="https://ballotpedia.org/Historical_and_potential_changes_in_trifectas" target="_blank" rel="noopener">Ballotpedia</a>.</p>
+</footer>
+
+<script>
+const TOTAL = 35;
+const data = [
+  {s:'Alabama',        d:6,  r:16},
+  {s:'Alaska',         d:0,  r:6},
+  {s:'Arizona',        d:0,  r:22},
+  {s:'Arkansas',       d:11, r:12},
+  {s:'California',     d:21, r:0},
+  {s:'Colorado',       d:14, r:4},
+  {s:'Connecticut',    d:16, r:0},
+  {s:'Delaware',       d:18, r:0},
+  {s:'Florida',        d:1,  r:27},
+  {s:'Georgia',        d:11, r:22},
+  {s:'Hawaii',         d:27, r:0},
+  {s:'Idaho',          d:0,  r:32},
+  {s:'Illinois',       d:20, r:2},
+  {s:'Indiana',        d:0,  r:18},
+  {s:'Iowa',           d:4,  r:12},
+  {s:'Kansas',         d:0,  r:16},
+  {s:'Kentucky',       d:8,  r:3},
+  {s:'Louisiana',      d:8,  r:8},
+  {s:'Maine',          d:16, r:2},
+  {s:'Maryland',       d:23, r:0},
+  {s:'Massachusetts',  d:12, r:0},
+  {s:'Michigan',       d:2,  r:14},
+  {s:'Minnesota',      d:4,  r:0},
+  {s:'Mississippi',    d:4,  r:15},
+  {s:'Missouri',       d:8,  r:14},
+  {s:'Montana',        d:0,  r:16},
+  {s:'Nevada',         d:5,  r:2},
+  {s:'New Hampshire',  d:4,  r:15},
+  {s:'New Jersey',     d:15, r:8},
+  {s:'New Mexico',     d:19, r:0},
+  {s:'New York',       d:10, r:0},
+  {s:'North Carolina', d:14, r:4},
+  {s:'North Dakota',   d:0,  r:32},
+  {s:'Ohio',           d:0,  r:28},
+  {s:'Oklahoma',       d:5,  r:16},
+  {s:'Oregon',         d:18, r:0},
+  {s:'Pennsylvania',   d:1,  r:12},
+  {s:'Rhode Island',   d:17, r:0},
+  {s:'South Carolina', d:0,  r:24},
+  {s:'South Dakota',   d:0,  r:33},
+  {s:'Tennessee',      d:5,  r:16},
+  {s:'Texas',          d:3,  r:24},
+  {s:'Utah',           d:0,  r:35},
+  {s:'Vermont',        d:10, r:0},
+  {s:'Virginia',       d:5,  r:4},
+  {s:'Washington',     d:20, r:0},
+  {s:'West Virginia',  d:19, r:9},
+  {s:'Wisconsin',      d:2,  r:10},
+  {s:'Wyoming',        d:0,  r:24},
+];
+
+function render(sorted) {
+  const chart = document.getElementById('chart');
+  chart.innerHTML = '';
+  sorted.forEach(({s, d, r}) => {
+    const split = TOTAL - d - r;
+    const dPct = (d / TOTAL * 100).toFixed(2);
+    const rPct = (r / TOTAL * 100).toFixed(2);
+
+    const row = document.createElement('div');
+    row.className = 'row';
+
+    const lbl = document.createElement('div');
+    lbl.className = 'lbl';
+    lbl.textContent = s;
+    row.appendChild(lbl);
+
+    const bw = document.createElement('div');
+    bw.className = 'bar-wrap';
+    bw.title = `${s}: ${d} Democrat / ${r} Republican / ${split} split (of 35 years)`;
+
+    if (d > 0) {
+      const seg = document.createElement('div');
+      seg.className = 'seg';
+      seg.style.cssText = `width:${dPct}%;background:#2563EB`;
+      bw.appendChild(seg);
+    }
+    if (r > 0) {
+      const seg = document.createElement('div');
+      seg.className = 'seg';
+      seg.style.cssText = `width:${rPct}%;background:#DC2626`;
+      bw.appendChild(seg);
+    }
+    row.appendChild(bw);
+
+    const nums = document.createElement('div');
+    nums.className = 'nums';
+    const parts = [];
+    if (d > 0) parts.push(`<span class="d">${d}D</span>`);
+    if (r > 0) parts.push(`<span class="r">${r}R</span>`);
+    nums.innerHTML = parts.length ? parts.join(' ') : `<span>0</span>`;
+    row.appendChild(nums);
+
+    chart.appendChild(row);
+  });
+}
+
+function sortAndRender(key) {
+  const d = [...data];
+  if (key === 'dem')   d.sort((a,b) => b.d - a.d || a.s.localeCompare(b.s));
+  else if (key === 'rep')   d.sort((a,b) => b.r - a.r || a.s.localeCompare(b.s));
+  else if (key === 'alpha') d.sort((a,b) => a.s.localeCompare(b.s));
+  else                      d.sort((a,b) => (b.d+b.r) - (a.d+a.r) || a.s.localeCompare(b.s));
+  render(d);
+}
+
+const sel = document.getElementById('sort');
+sel.addEventListener('change', e => sortAndRender(e.target.value));
+sortAndRender('total');
+</script>
+</body>
+</html>
